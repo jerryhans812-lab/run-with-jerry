@@ -1,0 +1,1 @@
+Aplikasi ini disiapkan untuk penggunaan pribadi dan pengembangan. Leaflet dan OpenStreetMap memiliki ketentuan atribusi masing-masing; jangan menghapus atribusi peta.
