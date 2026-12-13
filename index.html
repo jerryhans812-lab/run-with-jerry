@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d28"><meta name="description" content="Program latihan lari 8 minggu untuk pemula.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Run With Jerry</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span class="mark">↗</span> RUN WITH JERRY <span class="pill">BEGINNER</span></div>
+  <p class="eyebrow">YOUR RUNNING JOURNEY</p><h1>Mulai dari<br><em>satu langkah.</em></h1>
+  <p class="sub">Bangun stamina. Jaga kesehatan. Nikmati prosesnya.</p>
+  <div class="stats"><div><strong id="totalSessions">0</strong><small>Sesi selesai</small></div><div><strong id="currentWeek">1/8</strong><small>Minggu program</small></div><div><strong id="streak">0</strong><small>Hari latihan</small></div></div>
+</header>
+<nav class="tabs"><button class="tab active" data-tab="home">Beranda</button><button class="tab" data-tab="program">Program</button><button class="tab" data-tab="timer">Timer</button><button class="tab" data-tab="gps">GPS</button><button class="tab" data-tab="journal">Jurnal</button></nav>
+<main>
+<section id="home" class="panel active">
+  <div class="section-head"><div><p class="eyebrow">RENCANA LATIHAN</p><h2>Minggu ini</h2></div><span class="tag" id="weekTag">MINGGU 1</span></div>
+  <div class="card feature"><div class="progress-ring"><span id="weekProgress">0/3</span></div><div><h3 id="homeWorkout">1 menit lari + 2 menit jalan</h3><p id="homeReps">6 putaran · 3 sesi per minggu</p><small>Selalu awali pemanasan dan akhiri pendinginan.</small></div></div>
+  <h3 class="subhead">Checklist latihan</h3><div id="homeChecklist" class="checklist"></div>
+  <div class="quote">“Tidak perlu menjadi yang tercepat. Cukup terus bergerak.”</div>
+</section>
+<section id="program" class="panel">
+  <p class="eyebrow">8-WEEK BEGINNER PLAN</p><h2>Program latihan</h2><p class="muted">Pilih minggu untuk melihat interval latihanmu. Ulangi minggu jika tubuh belum siap naik tahap.</p>
+  <div id="weekPicker" class="week-grid"></div>
+  <div class="card workout-card"><span class="tag" id="programTag">MINGGU 1</span><h3 id="programWorkout">1 menit jogging + 2 menit jalan</h3><p id="programReps">Ulangi 6 kali</p><hr><div class="steps"><p>① Pemanasan: jalan santai 5 menit</p><p>② Latihan: ikuti interval di atas</p><p>③ Pendinginan: jalan santai 5 menit</p><p>④ Frekuensi: Senin, Rabu, Jumat</p></div></div>
+  <div class="row"><button class="btn secondary" id="prevWeek">Minggu sebelumnya</button><button class="btn" id="nextWeek">Minggu berikutnya</button></div>
+</section>
+<section id="timer" class="panel">
+  <p class="eyebrow">TRAINING TIMER</p><h2>Timer interval</h2><p class="muted">Timer sederhana untuk membantumu mengikuti sesi lari dan jalan.</p>
+  <div class="card timer-card"><div class="phase" id="phase">SIAP MEMULAI</div><div class="clock" id="clock">00:00</div><p id="timerDetail" class="muted">Pilih sesi latihan dari program.</p>
+  <div class="timer-controls"><button class="btn" id="startTimer">Mulai</button><button class="btn secondary" id="pauseTimer">Jeda</button><button class="btn ghost" id="resetTimer">Reset</button></div></div>
+  <div class="card"><h3>Pengaturan sesi</h3><label>Waktu jogging (menit)<input id="runMins" type="number" min="1" max="30" value="1"></label><label>Waktu jalan (menit)<input id="walkMins" type="number" min="1" max="15" value="2"></label><label>Jumlah putaran<input id="rounds" type="number" min="1" max="12" value="6"></label><p class="muted tiny">Timer berjalan selama halaman tetap terbuka. Izinkan notifikasi jika browser mendukungnya.</p></div>
+</section>
+<section id="gps" class="panel">
+<p class="eyebrow">LIVE GPS TRACKING</p><h2>Rekam lari</h2><p class="muted">Izinkan akses lokasi saat diminta. GPS paling baik bekerja di luar ruangan dan membutuhkan HTTPS.</p>
+<div id="map" class="map"></div><div class="gps-stats">
+<div><strong id="gpsDistance">0.00</strong><small>Jarak (km)</small></div><div><strong id="gpsDuration">00:00</strong><small>Durasi</small></div>
+<div><strong id="gpsPace">—</strong><small>Pace (min/km)</small></div><div><strong id="gpsSpeed">0.0</strong><small>Kecepatan (km/j)</small></div></div>
+<div class="card"><div id="gpsStatus" class="phase">SIAP MEREKAM</div><p id="gpsMessage" class="muted">Mulai di area terbuka. Tetap perhatikan lalu lintas dan lingkungan sekitar.</p>
+<div class="timer-controls"><button class="btn" id="gpsStart">Mulai GPS</button><button class="btn secondary" id="gpsPause" disabled>Jeda</button><button class="btn ghost" id="gpsFinish" disabled>Selesai</button></div></div>
+<h3 class="subhead">Riwayat GPS</h3><div id="gpsHistory" class="history"></div></section>
+<section id="journal" class="panel">
+  <p class="eyebrow">YOUR PROGRESS</p><h2>Jurnal lari</h2><div class="card"><div class="journal-stats"><div><strong id="journalTotal">0</strong><small>Total sesi</small></div><div><strong id="journalWeeks">0</strong><small>Minggu aktif</small></div></div><label>Tanggal latihan<input id="journalDate" type="date"></label><label>Catatan<textarea id="journalNote" rows="4" placeholder="Bagaimana perasaanmu setelah latihan?"></textarea></label><button class="btn full" id="saveNote">Simpan catatan</button><p id="saveStatus" class="muted tiny"></p></div><h3 class="subhead">Riwayat latihan</h3><div id="history" class="history"></div><button class="btn secondary full" id="exportData">Ekspor data jurnal</button>
+</section>
+</main>
+<footer>RUN WITH JERRY <span>Pelan-pelan, tetapi terus maju. ♥</span></footer>
+<script src="geo-bridge.js"></script><script src="app.js"></script><script src="gps.js"></script>
+</body></html>
